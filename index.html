@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECOMAIS — Soluções Ambientais</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green-deep: #0a2e1a;
+    --green-dark: #0f4a28;
+    --green-mid: #1a7a40;
+    --green-bright: #2eb85c;
+    --green-lime: #7ed957;
+    --green-pale: #c8f0d4;
+    --cream: #f5f0e8;
+    --sand: #e8dfc8;
+    --white: #ffffff;
+    --text-dark: #0a1a10;
+    --text-muted: #4a6b55;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ============ NAV ============ */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 18px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    background: rgba(10,46,26,0.95);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(126,217,87,0.15);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 22px;
+    color: var(--green-lime);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none; font-size: 14px; font-weight: 400;
+    transition: color .3s;
+  }
+  .nav-links a:hover { color: var(--green-lime); }
+  .nav-cta {
+    background: var(--green-bright);
+    color: white; border: none; padding: 10px 24px;
+    border-radius: 50px; font-size: 14px; font-weight: 500;
+    cursor: pointer; transition: all .3s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-cta:hover { background: var(--green-lime); color: var(--green-deep); transform: translateY(-1px); }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100vh;
+    background: var(--green-deep);
+    position: relative; overflow: hidden;
+    display: flex; align-items: center;
+    padding: 120px 60px 80px;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(46,184,92,0.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(126,217,87,0.08) 0%, transparent 40%),
+      radial-gradient(circle at 60% 80%, rgba(26,122,64,0.15) 0%, transparent 40%);
+  }
+  .hero-circles {
+    position: absolute; right: -100px; top: 50%;
+    transform: translateY(-50%);
+    width: 700px; height: 700px;
+  }
+  .hero-circles svg { width: 100%; height: 100%; opacity: 0.06; }
+  .hero-content { position: relative; z-index: 2; max-width: 720px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(46,184,92,0.15); border: 1px solid rgba(46,184,92,0.3);
+    padding: 6px 16px; border-radius: 50px; margin-bottom: 32px;
+  }
+  .hero-badge-dot { width: 8px; height: 8px; background: var(--green-lime); border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.3)} }
+  .hero-badge span { font-size: 13px; color: var(--green-lime); font-weight: 500; letter-spacing: .5px; }
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(48px, 6vw, 88px);
+    font-weight: 800; line-height: 1.0;
+    color: var(--white); margin-bottom: 24px;
+    letter-spacing: -2px;
+  }
+  .hero h1 em { color: var(--green-lime); font-style: normal; }
+  .hero p {
+    font-size: 18px; line-height: 1.7;
+    color: rgba(255,255,255,0.65); max-width: 520px; margin-bottom: 44px;
+  }
+  .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--green-bright), var(--green-lime));
+    color: var(--green-deep); padding: 16px 36px;
+    border-radius: 50px; font-weight: 700; font-size: 15px;
+    border: none; cursor: pointer; transition: all .3s;
+    font-family: 'DM Sans', sans-serif; letter-spacing: .3px;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(46,184,92,0.35); }
+  .btn-secondary {
+    background: transparent;
+    color: white; padding: 16px 36px;
+    border-radius: 50px; font-weight: 500; font-size: 15px;
+    border: 1px solid rgba(255,255,255,0.25); cursor: pointer; transition: all .3s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-secondary:hover { border-color: var(--green-lime); color: var(--green-lime); }
+  .hero-stats {
+    position: absolute; bottom: 60px; right: 60px;
+    display: flex; gap: 40px; z-index: 2;
+  }
+  .stat { text-align: right; }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; color: var(--green-lime); line-height: 1; }
+  .stat-label { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; letter-spacing: .5px; text-transform: uppercase; }
+
+  /* ============ SECTIONS SHARED ============ */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--green-mid); font-weight: 600; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 800; line-height: 1.1;
+    letter-spacing: -1.5px; margin-bottom: 20px;
+  }
+  .section-desc {
+    font-size: 17px; line-height: 1.7; color: var(--text-muted);
+    max-width: 520px; margin-bottom: 60px;
+  }
+
+  /* ============ TAB SYSTEM ============ */
+  .tabs-wrapper {
+    background: var(--green-deep);
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 40px 120px rgba(10,46,26,0.25);
+  }
+  .tabs-header {
+    display: flex;
+    background: rgba(255,255,255,0.04);
+    border-bottom: 1px solid rgba(126,217,87,0.1);
+  }
+  .tab-btn {
+    flex: 1; padding: 22px 20px;
+    background: none; border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px; font-weight: 500;
+    color: rgba(255,255,255,0.45);
+    transition: all .3s;
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    border-bottom: 3px solid transparent;
+  }
+  .tab-btn .tab-icon { font-size: 22px; }
+  .tab-btn.active {
+    color: var(--green-lime);
+    border-bottom-color: var(--green-lime);
+    background: rgba(126,217,87,0.05);
+  }
+  .tab-btn:hover:not(.active) { color: rgba(255,255,255,0.75); }
+  .tab-content { display: none; padding: 50px; }
+  .tab-content.active { display: block; }
+
+  /* ============ EDUCAÇÃO ============ */
+  .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 10px; }
+  .edu-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(126,217,87,0.12);
+    border-radius: 16px; padding: 28px;
+    transition: all .3s; cursor: pointer;
+  }
+  .edu-card:hover { background: rgba(126,217,87,0.08); border-color: rgba(126,217,87,0.3); transform: translateY(-3px); }
+  .edu-card-icon { font-size: 36px; margin-bottom: 16px; }
+  .edu-card h3 { font-family: 'Syne', sans-serif; font-size: 17px; font-weight: 700; color: white; margin-bottom: 10px; }
+  .edu-card p { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.55); }
+  .edu-card-tag {
+    display: inline-block; margin-top: 16px;
+    background: rgba(46,184,92,0.2); color: var(--green-lime);
+    font-size: 11px; font-weight: 600; padding: 4px 12px; border-radius: 20px;
+    letter-spacing: .5px;
+  }
+  .edu-progress {
+    margin-top: 40px; background: rgba(255,255,255,0.05);
+    border-radius: 16px; padding: 28px;
+    border: 1px solid rgba(126,217,87,0.1);
+  }
+  .edu-progress h3 { font-family: 'Syne', sans-serif; color: white; font-size: 16px; font-weight: 700; margin-bottom: 20px; }
+  .progress-item { margin-bottom: 18px; }
+  .progress-label { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; color: rgba(255,255,255,0.7); }
+  .progress-bar { height: 8px; background: rgba(255,255,255,0.08); border-radius: 10px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--green-bright), var(--green-lime)); transition: width 1s ease; }
+
+  /* ============ PREFEITURAS ============ */
+  .pref-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .form-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(126,217,87,0.15);
+    border-radius: 18px; padding: 32px;
+  }
+  .form-card h3 { font-family: 'Syne', sans-serif; color: white; font-size: 18px; font-weight: 700; margin-bottom: 24px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.5); letter-spacing: .5px; text-transform: uppercase; margin-bottom: 8px; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(126,217,87,0.2);
+    border-radius: 10px; padding: 12px 16px;
+    color: white; font-family: 'DM Sans', sans-serif; font-size: 14px;
+    outline: none; transition: border-color .3s;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--green-lime); }
+  .form-group select option { background: var(--green-deep); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .btn-form {
+    width: 100%; padding: 14px;
+    background: linear-gradient(135deg, var(--green-bright), var(--green-lime));
+    color: var(--green-deep); font-weight: 700; font-size: 15px;
+    border: none; border-radius: 12px; cursor: pointer;
+    font-family: 'DM Sans', sans-serif; margin-top: 8px; transition: all .3s;
+  }
+  .btn-form:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(46,184,92,0.3); }
+  .requests-list h3 { font-family: 'Syne', sans-serif; color: white; font-size: 18px; font-weight: 700; margin-bottom: 20px; }
+  .request-item {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(126,217,87,0.1);
+    border-radius: 12px; padding: 18px; margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all .3s;
+  }
+  .request-item:hover { border-color: rgba(126,217,87,0.25); }
+  .request-info h4 { color: white; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .request-info p { color: rgba(255,255,255,0.5); font-size: 12px; }
+  .status-badge {
+    padding: 5px 14px; border-radius: 20px;
+    font-size: 11px; font-weight: 700; letter-spacing: .5px;
+  }
+  .status-pending { background: rgba(255,193,7,0.15); color: #ffc107; }
+  .status-approved { background: rgba(46,184,92,0.15); color: var(--green-lime); }
+  .status-transit { background: rgba(99,179,237,0.15); color: #63b3ed; }
+
+  /* ============ ADMIN ============ */
+  .admin-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 30px; }
+  .kpi-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(126,217,87,0.12);
+    border-radius: 16px; padding: 24px;
+    transition: all .3s;
+  }
+  .kpi-card:hover { border-color: rgba(126,217,87,0.3); transform: translateY(-2px); }
+  .kpi-icon { font-size: 28px; margin-bottom: 12px; }
+  .kpi-value { font-family: 'Syne', sans-serif; font-size: 32px; font-weight: 800; color: var(--green-lime); line-height: 1; margin-bottom: 6px; }
+  .kpi-label { font-size: 12px; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: .5px; }
+  .kpi-trend { font-size: 11px; color: var(--green-bright); margin-top: 8px; }
+  .admin-lower { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; }
+  .admin-panel {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(126,217,87,0.12);
+    border-radius: 16px; padding: 24px;
+  }
+  .admin-panel h3 { font-family: 'Syne', sans-serif; color: white; font-size: 16px; font-weight: 700; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; }
+  .chart-bars { display: flex; align-items: flex-end; gap: 8px; height: 120px; }
+  .bar-wrap { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .bar {
+    width: 100%; border-radius: 6px 6px 0 0;
+    background: linear-gradient(180deg, var(--green-lime), var(--green-bright));
+    transition: height .8s ease;
+  }
+  .bar-label { font-size: 10px; color: rgba(255,255,255,0.4); }
+  .employee-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .employee-item:last-child { border-bottom: none; }
+  .emp-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green-mid), var(--green-bright));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: white;
+    font-family: 'Syne', sans-serif;
+  }
+  .emp-info h4 { color: white; font-size: 13px; font-weight: 500; }
+  .emp-info p { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 1px; }
+  .emp-status { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; }
+  .emp-active { background: var(--green-lime); box-shadow: 0 0 8px rgba(126,217,87,0.6); }
+  .emp-inactive { background: rgba(255,255,255,0.2); }
+
+  /* ============ FEATURES (below tabs) ============ */
+  .features-section { background: var(--green-deep); padding: 100px 60px; }
+  .features-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: rgba(126,217,87,0.1); border-radius: 24px; overflow: hidden; }
+  .feature-item {
+    background: var(--green-deep); padding: 48px 40px;
+    transition: background .3s;
+  }
+  .feature-item:hover { background: rgba(126,217,87,0.05); }
+  .feature-num { font-family: 'Syne', sans-serif; font-size: 48px; font-weight: 800; color: rgba(126,217,87,0.15); line-height: 1; margin-bottom: 20px; }
+  .feature-item h3 { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: white; margin-bottom: 12px; }
+  .feature-item p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.5); }
+
+  /* ============ CTA ============ */
+  .cta-section {
+    background: linear-gradient(135deg, var(--green-mid), var(--green-deep));
+    text-align: center; padding: 120px 60px;
+    position: relative; overflow: hidden;
+  }
+  .cta-bg { position: absolute; inset: 0; background: radial-gradient(circle at 50% 50%, rgba(126,217,87,0.1) 0%, transparent 70%); }
+  .cta-section h2 { font-family: 'Syne', sans-serif; font-size: clamp(36px,5vw,64px); font-weight: 800; color: white; letter-spacing: -2px; margin-bottom: 20px; position: relative; }
+  .cta-section p { color: rgba(255,255,255,0.65); font-size: 18px; margin-bottom: 44px; position: relative; }
+  .cta-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: #050f09;
+    padding: 60px 60px 40px;
+  }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 50px; }
+  .footer-brand h3 { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: var(--green-lime); margin-bottom: 12px; }
+  .footer-brand p { font-size: 13px; line-height: 1.7; color: rgba(255,255,255,0.4); max-width: 280px; }
+  .footer-col h4 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: white; margin-bottom: 16px; letter-spacing: .5px; text-transform: uppercase; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul a { font-size: 13px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color .3s; }
+  .footer-col ul a:hover { color: var(--green-lime); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.06); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; }
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.3); }
+  .footer-eco { font-size: 12px; color: var(--green-mid); display: flex; align-items: center; gap: 6px; }
+
+  /* ============ MODAL ============ */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(5,15,9,0.9); z-index: 200;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(10px);
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--green-deep);
+    border: 1px solid rgba(126,217,87,0.2);
+    border-radius: 24px; padding: 50px;
+    max-width: 500px; width: 90%;
+    position: relative;
+    animation: slideUp .4s ease;
+  }
+  @keyframes slideUp { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+  .modal-close {
+    position: absolute; top: 20px; right: 20px;
+    background: rgba(255,255,255,0.08); border: none;
+    width: 36px; height: 36px; border-radius: 50%;
+    color: white; font-size: 18px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .3s;
+  }
+  .modal-close:hover { background: rgba(255,255,255,0.15); }
+  .modal h2 { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: white; margin-bottom: 8px; }
+  .modal p { color: rgba(255,255,255,0.55); font-size: 14px; margin-bottom: 28px; }
+  .modal-tabs { display: flex; gap: 4px; margin-bottom: 28px; background: rgba(255,255,255,0.05); border-radius: 10px; padding: 4px; }
+  .modal-tab { flex:1; padding: 8px; border: none; border-radius: 8px; background: none; color: rgba(255,255,255,0.5); font-family: 'DM Sans', sans-serif; font-size: 14px; cursor: pointer; transition: all .3s; }
+  .modal-tab.active { background: var(--green-bright); color: white; font-weight: 600; }
+
+  /* ============ SCROLL ANIMATIONS ============ */
+  .reveal { opacity: 0; transform: translateY(30px); transition: all .7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ============ FLOATING ELEMENTS ============ */
+  .floating-leaf {
+    position: absolute; pointer-events: none;
+    font-size: 24px; opacity: 0.06;
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0) rotate(0deg)} 50%{transform:translateY(-20px) rotate(10deg)} }
+
+  /* MOBILE */
+  @media(max-width:768px){
+    nav{padding:16px 24px}
+    .nav-links{display:none}
+    section{padding:70px 24px}
+    .hero{padding:100px 24px 70px}
+    .hero-stats{display:none}
+    .hero-circles{display:none}
+    .edu-grid{grid-template-columns:1fr}
+    .pref-layout{grid-template-columns:1fr}
+    .admin-grid{grid-template-columns:repeat(2,1fr)}
+    .admin-lower{grid-template-columns:1fr}
+    .features-grid{grid-template-columns:1fr}
+    .footer-top{grid-template-columns:1fr 1fr}
+    .tab-btn span:not(.tab-icon){display:none}
+    .tabs-header{flex-wrap:wrap}
+    .tab-btn{min-width:50%}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ECO<span>MAIS</span></div>
+  <ul class="nav-links">
+    <li><a href="#educacao">Educação</a></li>
+    <li><a href="#prefeituras">Prefeituras</a></li>
+    <li><a href="#gestao">Gestão</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+  </ul>
+  <button class="nav-cta" onclick="openModal()">Acessar Sistema</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="inicio">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-circles">
+    <svg viewBox="0 0 700 700" fill="none">
+      <circle cx="350" cy="350" r="300" stroke="#7ed957" stroke-width="1"/>
+      <circle cx="350" cy="350" r="240" stroke="#7ed957" stroke-width="1" stroke-dasharray="8 12"/>
+      <circle cx="350" cy="350" r="180" stroke="#7ed957" stroke-width="1"/>
+      <circle cx="350" cy="350" r="120" stroke="#7ed957" stroke-width="1" stroke-dasharray="4 8"/>
+      <circle cx="350" cy="350" r="60" stroke="#7ed957" stroke-width="1"/>
+      <line x1="350" y1="50" x2="350" y2="650" stroke="#7ed957" stroke-width="0.5"/>
+      <line x1="50" y1="350" x2="650" y2="350" stroke="#7ed957" stroke-width="0.5"/>
+      <line x1="137" y1="137" x2="563" y2="563" stroke="#7ed957" stroke-width="0.5"/>
+      <line x1="563" y1="137" x2="137" y2="563" stroke="#7ed957" stroke-width="0.5"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      <span>Soluções Ambientais Inteligentes</span>
+    </div>
+    <h1>O futuro do<br><em>descarte</em><br>começa aqui.</h1>
+    <p>Conectamos prefeituras, cidadãos e aterros sanitários em uma plataforma única. Gestão ambiental eficiente, transparente e sustentável.</p>
+    <div class="hero-actions">
+      <button class="btn-primary" onclick="scrollToSection('sistema')">Explorar Plataforma</button>
+      <button class="btn-secondary" onclick="scrollToSection('prefeituras-anchor')">Sou Prefeitura →</button>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Eficiência operacional</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">24h</div>
+      <div class="stat-label">Tempo de resposta</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">0%</div>
+      <div class="stat-label">Resíduo não tratado</div>
+    </div>
+  </div>
+</section>
+
+<!-- MAIN SYSTEM TABS -->
+<section id="sistema" style="background:#f0ece3; padding: 100px 60px;">
+  <div class="reveal">
+    <p class="section-label">Plataforma Integrada</p>
+    <h2 class="section-title" style="color:var(--green-deep)">Três módulos.<br>Uma missão.</h2>
+    <p class="section-desc">Todo o ecossistema de gestão de resíduos em uma interface limpa e intuitiva.</p>
+  </div>
+
+  <div class="tabs-wrapper reveal">
+    <div class="tabs-header">
+      <button class="tab-btn active" onclick="showTab('educacao')">
+        <span class="tab-icon">🌱</span>
+        <span>Educação Ambiental</span>
+      </button>
+      <button class="tab-btn" onclick="showTab('prefeituras')">
+        <span class="tab-icon">🏛️</span>
+        <span>Portal Prefeituras</span>
+      </button>
+      <button class="tab-btn" onclick="showTab('admin')">
+        <span class="tab-icon">⚙️</span>
+        <span>Administração</span>
+      </button>
+    </div>
+
+    <!-- TAB: EDUCAÇÃO -->
+    <div class="tab-content active" id="tab-educacao">
+      <div style="color:rgba(255,255,255,0.9); margin-bottom:30px;">
+        <h2 style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;margin-bottom:8px;">Centro de Educação Ambiental</h2>
+        <p style="color:rgba(255,255,255,0.5);font-size:15px;">Conteúdos interativos para incentivar a separação correta do lixo doméstico</p>
+      </div>
+      <div class="edu-grid">
+        <div class="edu-card">
+          <div class="edu-card-icon">♻️</div>
+          <h3>Como Separar o Lixo</h3>
+          <p>Guia completo de separação por tipo: orgânico, reciclável, rejeito e perigoso. Aprenda de forma simples e prática.</p>
+          <span class="edu-card-tag">GUIA PRÁTICO</span>
+        </div>
+        <div class="edu-card">
+          <div class="edu-card-icon">🟡🟢🔵🔴</div>
+          <h3>Cores das Lixeiras</h3>
+          <p>Entenda o significado de cada cor: amarelo (metal), verde (vidro), azul (papel), vermelho (plástico), marrom (orgânico).</p>
+          <span class="edu-card-tag">INFOGRÁFICO</span>
+        </div>
+        <div class="edu-card">
+          <div class="edu-card-icon">🌍</div>
+          <h3>Impacto Ambiental</h3>
+          <p>Saiba como o descarte correto reduz a poluição, economiza energia e preserva recursos naturais para o futuro.</p>
+          <span class="edu-card-tag">ARTIGO</span>
+        </div>
+        <div class="edu-card">
+          <div class="edu-card-icon">🎓</div>
+          <h3>Curso: Reciclagem em Casa</h3>
+          <p>Módulos educativos gratuitos para toda a família. Certificado de participação ao final do curso completo.</p>
+          <span class="edu-card-tag">CURSO GRATUITO</span>
+        </div>
+        <div class="edu-card">
+          <div class="edu-card-icon">🚮</div>
+          <h3>Pontos de Coleta</h3>
+          <p>Localize o ponto de coleta seletiva mais próximo da sua casa. Mapa interativo atualizado em tempo real.</p>
+          <span class="edu-card-tag">MAPA INTERATIVO</span>
+        </div>
+        <div class="edu-card">
+          <div class="edu-card-icon">📊</div>
+          <h3>Desafio 30 Dias</h3>
+          <p>Participe do desafio de separação consciente. Acompanhe seu progresso e compare com sua comunidade.</p>
+          <span class="edu-card-tag">DESAFIO ATIVO</span>
+        </div>
+      </div>
+      <div class="edu-progress">
+        <h3>📈 Engajamento da Comunidade</h3>
+        <div class="progress-item">
+          <div class="progress-label"><span>Separação de recicláveis</span><span>78%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:78%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Descarte de orgânicos</span><span>62%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:62%"></div></div>
+        </div>
+        <div class="progress-item">
+          <div class="progress-label"><span>Uso de compostagem</span><span>41%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width:41%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: PREFEITURAS -->
+    <div class="tab-content" id="tab-prefeituras" id="prefeituras-anchor">
+      <div style="color:rgba(255,255,255,0.9); margin-bottom:30px;">
+        <h2 style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;margin-bottom:8px;">Portal das Prefeituras</h2>
+        <p style="color:rgba(255,255,255,0.5);font-size:15px;">Solicite despejos no aterro, acompanhe pedidos e realize pagamentos com segurança</p>
+      </div>
+      <div class="pref-layout">
+        <div>
+          <div class="form-card">
+            <h3>📋 Nova Solicitação de Despejo</h3>
+            <div class="form-group">
+              <label>Município</label>
+              <input type="text" placeholder="Nome do município" value="Prefeitura de Campinas">
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>CNPJ</label>
+                <input type="text" placeholder="00.000.000/0000-00" value="12.345.678/0001-90">
+              </div>
+              <div class="form-group">
+                <label>Responsável</label>
+                <input type="text" placeholder="Nome completo" value="Dr. Carlos Mendes">
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Tipo de Resíduo</label>
+                <select>
+                  <option>Resíduo Sólido Urbano</option>
+                  <option>Resíduo Industrial</option>
+                  <option>Entulho de Construção</option>
+                  <option>Resíduo Orgânico</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Qtd. de Caminhões</label>
+                <select>
+                  <option>1 caminhão</option>
+                  <option selected>3 caminhões</option>
+                  <option>5 caminhões</option>
+                  <option>10 caminhões</option>
+                  <option>Frota completa</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Data preferencial</label>
+                <input type="date">
+              </div>
+              <div class="form-group">
+                <label>Turno</label>
+                <select>
+                  <option>Manhã (06h-12h)</option>
+                  <option selected>Tarde (12h-18h)</option>
+                  <option>Noite (18h-22h)</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Observações</label>
+              <textarea placeholder="Informações adicionais...">Resíduos do evento de final de ano. Necessário acesso pela entrada lateral.</textarea>
+            </div>
+            <div style="background:rgba(126,217,87,0.08);border:1px solid rgba(126,217,87,0.2);border-radius:10px;padding:14px;margin-bottom:16px;">
+              <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+                <span style="color:rgba(255,255,255,0.6);font-size:13px;">3 caminhões × R$ 850,00</span>
+                <span style="color:var(--green-lime);font-weight:700;font-size:15px;">R$ 2.550,00</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;">
+                <span style="color:rgba(255,255,255,0.5);font-size:11px;">Pagamento via Pix ou Boleto</span>
+                <span style="color:rgba(255,255,255,0.4);font-size:11px;">Prazo: 24h após aprovação</span>
+              </div>
+            </div>
+            <button class="btn-form" onclick="showSuccess()">🚛 Enviar Solicitação</button>
+          </div>
+        </div>
+        <div>
+          <div class="requests-list">
+            <h3>📦 Histórico de Pedidos</h3>
+            <div class="request-item">
+              <div class="request-info">
+                <h4>Pref. Campinas — 3 caminhões</h4>
+                <p>RSU · Solicitado hoje, 14:32</p>
+              </div>
+              <span class="status-badge status-pending">PENDENTE</span>
+            </div>
+            <div class="request-item">
+              <div class="request-info">
+                <h4>Pref. Campinas — 5 caminhões</h4>
+                <p>Orgânico · 05/03/2025</p>
+              </div>
+              <span class="status-badge status-transit">EM TRÂNSITO</span>
+            </div>
+            <div class="request-item">
+              <div class="request-info">
+                <h4>Pref. Campinas — 2 caminhões</h4>
+                <p>RSU · 28/02/2025 · R$ 1.700,00</p>
+              </div>
+              <span class="status-badge status-approved">CONCLUÍDO</span>
+            </div>
+            <div class="request-item">
+              <div class="request-info">
+                <h4>Pref. Campinas — 10 caminhões</h4>
+                <p>Industrial · 15/02/2025 · R$ 8.500,00</p>
+              </div>
+              <span class="status-badge status-approved">CONCLUÍDO</span>
+            </div>
+          </div>
+          <div style="margin-top:20px;background:rgba(255,255,255,0.05);border:1px solid rgba(126,217,87,0.12);border-radius:12px;padding:20px;">
+            <h4 style="font-family:'Syne',sans-serif;color:white;font-size:14px;font-weight:700;margin-bottom:12px;">💳 Pagamento Pendente</h4>
+            <div style="background:rgba(126,217,87,0.08);border-radius:10px;padding:16px;margin-bottom:12px;text-align:center;">
+              <p style="color:rgba(255,255,255,0.5);font-size:12px;margin-bottom:4px;">Pedido #2847 — Vence em 22h</p>
+              <p style="font-family:'Syne',sans-serif;color:var(--green-lime);font-size:28px;font-weight:800;">R$ 2.550,00</p>
+            </div>
+            <button style="width:100%;padding:12px;background:rgba(46,184,92,0.2);border:1px solid rgba(46,184,92,0.3);border-radius:10px;color:var(--green-lime);font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;cursor:pointer;transition:all .3s;" onmouseover="this.style.background='rgba(46,184,92,0.3)'" onmouseout="this.style.background='rgba(46,184,92,0.2)'">
+              📱 Pagar via Pix
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: ADMIN -->
+    <div class="tab-content" id="tab-admin">
+      <div style="color:rgba(255,255,255,0.9); margin-bottom:30px;">
+        <h2 style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;margin-bottom:8px;">Painel Administrativo</h2>
+        <p style="color:rgba(255,255,255,0.5);font-size:15px;">Visão completa das operações, finanças e equipe da ECOMAIS</p>
+      </div>
+      <div class="admin-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon">🚛</div>
+          <div class="kpi-value">47</div>
+          <div class="kpi-label">Caminhões Hoje</div>
+          <div class="kpi-trend">↑ +12% vs ontem</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">💰</div>
+          <div class="kpi-value">R$84k</div>
+          <div class="kpi-label">Receita Mensal</div>
+          <div class="kpi-trend">↑ +23% vs mês passado</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">🏛️</div>
+          <div class="kpi-value">18</div>
+          <div class="kpi-label">Prefeituras Ativas</div>
+          <div class="kpi-trend">+ 3 novos contratos</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon">👷</div>
+          <div class="kpi-value">32</div>
+          <div class="kpi-label">Funcionários</div>
+          <div class="kpi-trend">4 em férias</div>
+        </div>
+      </div>
+      <div class="admin-lower">
+        <div class="admin-panel">
+          <h3>📊 Caminhões por Dia (semana atual)</h3>
+          <div class="chart-bars">
+            <div class="bar-wrap"><div class="bar" style="height:55%"></div><span class="bar-label">Seg</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:72%"></div><span class="bar-label">Ter</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:48%"></div><span class="bar-label">Qua</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:90%"></div><span class="bar-label">Qui</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:78%"></div><span class="bar-label">Sex</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:35%"></div><span class="bar-label">Sáb</span></div>
+            <div class="bar-wrap"><div class="bar" style="height:20%"></div><span class="bar-label">Dom</span></div>
+          </div>
+          <div style="margin-top:24px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+            <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:14px;text-align:center;">
+              <p style="font-family:'Syne',sans-serif;color:var(--green-lime);font-size:20px;font-weight:800;">128t</p>
+              <p style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px;">Toneladas/semana</p>
+            </div>
+            <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:14px;text-align:center;">
+              <p style="font-family:'Syne',sans-serif;color:var(--green-lime);font-size:20px;font-weight:800;">6</p>
+              <p style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px;">Pedidos pendentes</p>
+            </div>
+            <div style="background:rgba(255,255,255,0.04);border-radius:10px;padding:14px;text-align:center;">
+              <p style="font-family:'Syne',sans-serif;color:var(--green-lime);font-size:20px;font-weight:800;">97%</p>
+              <p style="font-size:11px;color:rgba(255,255,255,0.4);margin-top:2px;">Taxa de aprovação</p>
+            </div>
+          </div>
+        </div>
+        <div class="admin-panel">
+          <h3>👷 Equipe Operacional</h3>
+          <div class="employee-item">
+            <div class="emp-avatar">JS</div>
+            <div class="emp-info"><h4>João Silva</h4><p>Motorista — Turno A</p></div>
+            <div class="emp-status emp-active"></div>
+          </div>
+          <div class="employee-item">
+            <div class="emp-avatar">MO</div>
+            <div class="emp-info"><h4>Maria Oliveira</h4><p>Supervisora de Pátio</p></div>
+            <div class="emp-status emp-active"></div>
+          </div>
+          <div class="employee-item">
+            <div class="emp-avatar">RC</div>
+            <div class="emp-info"><h4>Roberto Costa</h4><p>Operador de Máquinas</p></div>
+            <div class="emp-status emp-active"></div>
+          </div>
+          <div class="employee-item">
+            <div class="emp-avatar">AL</div>
+            <div class="emp-info"><h4>Ana Lima</h4><p>Administrativa</p></div>
+            <div class="emp-status emp-inactive"></div>
+          </div>
+          <div class="employee-item">
+            <div class="emp-avatar">PT</div>
+            <div class="emp-info"><h4>Paulo Torres</h4><p>Motorista — Turno B</p></div>
+            <div class="emp-status emp-active"></div>
+          </div>
+          <button style="width:100%;margin-top:12px;padding:10px;background:rgba(126,217,87,0.1);border:1px solid rgba(126,217,87,0.2);border-radius:8px;color:var(--green-lime);font-size:13px;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .3s;" onmouseover="this.style.background='rgba(126,217,87,0.18)'" onmouseout="this.style.background='rgba(126,217,87,0.1)'">
+            Ver todos os 32 funcionários →
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="features-section" id="sobre">
+  <div style="text-align:center;margin-bottom:70px;" class="reveal">
+    <p class="section-label" style="color:var(--green-lime)">Por que a ECOMAIS</p>
+    <h2 class="section-title" style="color:white">Tecnologia a serviço<br>do planeta.</h2>
+  </div>
+  <div class="features-grid reveal">
+    <div class="feature-item">
+      <div class="feature-num">01</div>
+      <h3>Plataforma Completa</h3>
+      <p>Do cidadão ao aterro, do pedido ao pagamento. Toda a cadeia de gestão de resíduos integrada em um só sistema digital.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-num">02</div>
+      <h3>Rastreamento em Tempo Real</h3>
+      <p>Acompanhe cada caminhão, cada pedido, cada tonelagem em tempo real. Dados precisos para decisões precisas.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-num">03</div>
+      <h3>Compliance Ambiental</h3>
+      <p>Todas as operações em conformidade com a Política Nacional de Resíduos Sólidos (PNRS) e legislações municipais.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-num">04</div>
+      <h3>Pagamento Digital Seguro</h3>
+      <p>Pix, boleto ou cartão. Emissão automática de notas fiscais e relatórios financeiros para prestação de contas.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-num">05</div>
+      <h3>Educação Contínua</h3>
+      <p>Conteúdo educativo atualizado para engajar a população, reduzir resíduos na fonte e promover a consciência ambiental.</p>
+    </div>
+    <div class="feature-item">
+      <div class="feature-num">06</div>
+      <h3>Relatórios Inteligentes</h3>
+      <p>Dashboards com KPIs operacionais, financeiros e ambientais. Relatórios automáticos para órgãos ambientais.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="cta-bg"></div>
+  <h2>Pronto para transformar<br>a gestão ambiental?</h2>
+  <p>Junte-se às prefeituras que já confiam na ECOMAIS
+  </p>
+  <div class="cta-buttons">
+    <button class="btn-primary" onclick="openModal()">Começar Agora — É Grátis</button>
+    <button class="btn-secondary" onclick="showTab('admin');document.getElementById('sistema').scrollIntoView({behavior:'smooth'})">Ver Demonstração</button>
+  </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <h3>ECOMAIS</h3>
+      <p>Soluções ambientais inteligentes para um Brasil mais limpo, mais verde e mais sustentável.</p>
+      <div style="margin-top:20px;display:flex;gap:12px;">
+        <div style="width:36px;height:36px;border-radius:8px;background:rgba(126,217,87,0.1);border:1px solid rgba(126,217,87,0.2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;">📘</div>
+        <div style="width:36px;height:36px;border-radius:8px;background:rgba(126,217,87,0.1);border:1px solid rgba(126,217,87,0.2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;">📸</div>
+        <div style="width:36px;height:36px;border-radius:8px;background:rgba(126,217,87,0.1);border:1px solid rgba(126,217,87,0.2);display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;">💼</div>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Plataforma</h4>
+      
+      <ul>
+        <li><a href="#">Educação Ambiental</a></li>
+        <li><a href="#">Portal Prefeituras</a></li>
+        <li><a href="#">Painel Admin</a></li>
+        <li><a href="#">App Mobile</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Empresa</h4>
+      <ul>
+        <li><a href="#">Sobre Nós</a></li>
+        <li><a href="#">Serviços</a></li>
+        <li><a href="#">Parceiros</a></li>
+        <li><a href="#">Contato</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Termos de Uso</a></li>
+        <li><a href="#">Privacidade</a></li>
+        <li><a href="#">LGPD</a></li>
+        <li><a href="#">Licenças</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 ECOMAIS Soluções Ambientais. Todos os direitos reservados.</p>
+    <div class="footer-eco">🌱 <span>Operação carbono neutro</span></div>
+  </div>
+</footer>
+
+<!-- MODAL LOGIN -->
+<div class="modal-overlay" id="modal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h2>Acessar ECOMAIS</h2>
+    <p>Entre com sua conta para acessar a plataforma</p>
+    <div class="modal-tabs">
+      <button class="modal-tab active" onclick="switchModalTab(this, 'login')">Entrar</button>
+      <button class="modal-tab" onclick="switchModalTab(this, 'register')">Cadastrar</button>
+    </div>
+    <div id="modal-login">
+      <div class="form-group">
+        <label>E-mail institucional</label>
+        <input type="email" placeholder="prefeitura@municipio.gov.br">
+      </div>
+      <div class="form-group">
+        <label>Senha</label>
+        <input type="password" placeholder="••••••••">
+      </div>
+      <button class="btn-form" onclick="closeModal()">Entrar na Plataforma</button>
+      <p style="text-align:center;color:rgba(255,255,255,0.4);font-size:13px;margin-top:16px;cursor:pointer;">Esqueci minha senha</p>
+    </div>
+    <div id="modal-register" style="display:none">
+      <div class="form-group">
+        <label>Município</label>
+        <input type="text" placeholder="Nome do município">
+      </div>
+      <div class="form-group">
+        <label>CNPJ</label>
+        <input type="text" placeholder="00.000.000/0000-00">
+      </div>
+      <div class="form-group">
+        <label>E-mail responsável</label>
+        <input type="email" placeholder="contato@prefeitura.gov.br">
+      </div>
+      <button class="btn-form">Solicitar Acesso</button>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS TOAST -->
+<div id="toast" style="display:none;position:fixed;bottom:30px;right:30px;background:linear-gradient(135deg,var(--green-bright),var(--green-lime));color:var(--green-deep);padding:16px 24px;border-radius:14px;font-weight:700;font-size:15px;z-index:300;box-shadow:0 12px 40px rgba(46,184,92,0.4);animation:slideUp .3s ease;">
+  ✅ Solicitação enviada com sucesso!
+</div>
+
+<script>
+  // TABS
+  function showTab(id) {
+    document.querySelectorAll('.tab-btn').forEach((b,i) => {
+      b.classList.remove('active');
+      if(['educacao','prefeituras','admin'][i] === id) b.classList.add('active');
+    });
+    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+  }
+
+  // MODAL
+  function openModal() { document.getElementById('modal').classList.add('open'); }
+  function closeModal() { document.getElementById('modal').classList.remove('open'); }
+  document.getElementById('modal').addEventListener('click', e => { if(e.target === document.getElementById('modal')) closeModal(); });
+
+  function switchModalTab(btn, tab) {
+    document.querySelectorAll('.modal-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('modal-login').style.display = tab === 'login' ? 'block' : 'none';
+    document.getElementById('modal-register').style.display = tab === 'register' ? 'block' : 'none';
+  }
+
+  // SUCCESS TOAST
+  function showSuccess() {
+    const t = document.getElementById('toast');
+    t.style.display = 'block';
+    setTimeout(() => t.style.display = 'none', 3500);
+  }
+
+  // SCROLL REVEAL
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // SCROLL TO
+  function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+</script>
+</body>
+</html>
